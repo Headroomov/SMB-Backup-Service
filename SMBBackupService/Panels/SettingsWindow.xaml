@@ -1,0 +1,45 @@
+﻿<Window x:Class="SMBBackupService.Panels.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SMBBackupService.Panels"
+        mc:Ignorable="d"
+        Title="SMB Backup Service - Настройки" Height="200" Width="800"
+        Icon="/Resources/Icons/settings_icon.png">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/Styles/TextBlockStyles.xaml" />
+                <ResourceDictionary Source="/Resources/Styles/ButtonStyles.xaml" />
+                <ResourceDictionary Source="/Resources/Styles/TextBoxStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <StackPanel Grid.Row="0">
+            <DockPanel>
+                <TextBlock Text="Частота резервного копирования: " Style="{StaticResource RegularTextBlockStyle}"/>
+                <TextBox x:Name="BackupFrequencyTextBox" TextChanged="BackupFrequencyTextBox_TextChanged" Style="{StaticResource RegularTextBoxStyle}"/>
+            </DockPanel>
+
+            <DockPanel>
+                <TextBlock Text="Исходная папка для резервного копирования: " Style="{StaticResource RegularTextBlockStyle}"/>
+                <TextBox x:Name="TargetDirectoryPathTextBox" TextChanged="TargetDirectoryPathTextBox_TextChanged" Style="{StaticResource RegularTextBoxStyle}"/>
+            </DockPanel>
+
+            <DockPanel>
+                <TextBlock Text="Папка для хранения резервных копий: " Style="{StaticResource RegularTextBlockStyle}"/>
+                <TextBox x:Name="DestinationDirectoryPathTextBox" TextChanged="DestinationDirectoryPathTextBox_TextChanged" Style="{StaticResource RegularTextBoxStyle}"/>
+            </DockPanel>
+        </StackPanel>
+
+        <Button Grid.Row="1" x:Name="SaveButton" Click="SaveButton_Click" Content="Сохранить" HorizontalAlignment="Left" Style="{StaticResource RegularButtonStyle}"/>
+    </Grid>
+</Window>
